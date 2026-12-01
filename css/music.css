@@ -1,0 +1,34 @@
+/* Standalone soundtrack panel. Existing site styles stay untouched. */
+.mwdl-music {
+  position: fixed; z-index: 48;
+  right: max(.85rem, env(safe-area-inset-right));
+  bottom: max(.85rem, env(safe-area-inset-bottom));
+  color: var(--ivory-hi, #f4eee2);
+}
+.mwdl-music > summary {
+  display: grid; place-items: center; margin-left: auto;
+  width: 46px; height: 46px; list-style: none;
+  border: 1px solid var(--gold, #b69a59); border-radius: 50%;
+  background: var(--abyss, #20212a); color: var(--gold-hi, #ecd798);
+  box-shadow: 0 .2rem .9rem #0004; cursor: pointer;
+}
+.mwdl-music > summary::-webkit-details-marker { display: none; }
+.mwdl-music[open] > summary,
+.mwdl-music[data-playing='true'] > summary { background: var(--burgundy, #792f43); }
+.mwdl-music :focus-visible { outline: 2px solid #ecd798; outline-offset: 3px; }
+.mwdl-music-panel {
+  position: absolute; right: 0; bottom: calc(100% + .65rem);
+  box-sizing: border-box; width: min(21rem, calc(100vw - 2.75rem));
+  padding: 1rem; background: var(--abyss, #20212a);
+  border: 1px solid var(--gold, #b69a59); border-radius: .4rem;
+  box-shadow: 0 .6rem 2rem #0006;
+}
+.mwdl-music-panel h2 { margin: 0 0 .55rem; font-size: 1.35rem; color: inherit; }
+.mwdl-music-panel p { margin: 0; font-size: .95rem; }
+.mwdl-music-controls label { display: grid; gap: .25rem; font-size: .95rem; }
+.mwdl-music-controls select {
+  min-width: 0; width: 100%; padding: .4rem; font: inherit; color: inherit;
+  background: var(--abyss-lo, #15161c); border: 1px solid var(--gold, #b69a59);
+}
+.mwdl-music-controls audio { width: 100%; display: block; margin: .6rem 0 0; }
+.mwdl-music-status:not(:empty) { margin-top: .45rem; }

@@ -1,0 +1,49 @@
+MY WIFE IS THE DARK LORD | Companion website launch copy
+
+Drop the six HTML files and the css/ and js/ folders into your existing site root.
+Keep your existing assets/ folder. Art, fonts and hosted assets weren't part of the
+attachments. The supplied stylesheet is unchanged. If your working copy already
+has edits or OOC links, merge the changed files rather than overwriting that work.
+
+Launch changes
+* Home now opens on the actual hook: the room, the familiar armour and Mia's voice.
+* Start Here explains Happily Ever After, what the player can define and how to
+  write a first post. Hollow Victory has a Coming Soon preview, with no Play button.
+* Public profiles, captions and kingdom copy orient players without explaining the
+  deception. The seal still opens the existing Secrets and Revelation layers.
+* Gated lore distinguishes Mia's practical disguise, the dormant Mendax construct
+  and Demi's magical transformation. It includes the old kingdom's neglect and
+  why reform mattered, without treating those motives as absolution.
+* Gallery copy labels the approved Mia rehearsal correctly; confirm the existing
+  asset at assets/webtoon/rehearsing.png is that version.
+
+Before going live
+* Set the verified OOC URL in js/data.js at config.playLinks.ever or .main. The
+  links supplied were blank, so the existing disabled buttons remain until set.
+* Confirm the production asset paths and phone layout in your installed site.
+* The spoiler seal is an opt-in reading preference, not access control. Hidden
+  lore in the shipped JavaScript remains visible in source.
+
+Verified: JavaScript syntax; all six page renderers across all three spoiler
+levels in an isolated test; launch route visibility; public Mia text; same CSS.
+A full browser/layout and asset check wasn't possible with these attachments
+and the local browser runtime. Nothing was deployed.
+
+SOUNDTRACK PLAYER AND HOLLOW VICTORY UPDATE
+* The music-note button opens the player from every page. Playback starts only
+  when the visitor presses Play. Track, volume and mute preferences are saved in
+  the browser when available; navigation stops playback on this multi-page site.
+* No audio was bundled. Put your MP3s in assets/music/ and add one entry per track
+  to the tracks array at the top of js/music.js:
+    { title: 'Your track title', src: 'assets/music/your-track.mp3' },
+  Until then, the panel says no tracks are available. Use the exact filename and
+  case, then test actual playback on the deployed site.
+* Hollow Victory is previewable on Home and Start Here with a Coming Soon label,
+  but has no Play or Choose control. The Kingdom and main Play links still use
+  Happily Ever After.
+* If you've already merged the previous bundle, the changes are js/music.js,
+  css/music.css, the music tags on all six pages, and the Hollow Victory changes
+  in js/data.js and js/pages.js. Preserve any play links you have since added to
+  your copy of js/data.js.
+* Checked renderer output and simulated player behavior; audio and responsive
+  appearance still need a browser check with the production files.
